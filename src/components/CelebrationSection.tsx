@@ -188,35 +188,6 @@ export function CelebrationSection() {
     };
   }, []);
 
-  const handleDownloadICS = () => {
-    const icsContent = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//Kannadasan and Kanmani Wedding//EN',
-      ...calendarEvents.flatMap(({ date, nextDate, title }) => [
-        'BEGIN:VEVENT',
-        `UID:kanmani-kannadasan-${date}@wedding`,
-        `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
-        `DTSTART;VALUE=DATE:${date}`,
-        `DTEND;VALUE=DATE:${nextDate}`,
-        `SUMMARY:${title} - Kannadasan & Kanmani`,
-        'LOCATION:V S Chellam Century Hall\\, Madurai',
-        'END:VEVENT',
-      ]),
-      'END:VCALENDAR',
-    ].join('\r\n');
-
-    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'Kannadasan-Kanmani-Wedding.ics';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
-  };
-
   return (
     <section
       id="celebration"
@@ -284,16 +255,6 @@ export function CelebrationSection() {
               {event.title} · Google Calendar
             </a>
           ))}
-        </div>
-        <div className="mt-3 flex justify-center">
-          <button
-            type="button"
-            onClick={handleDownloadICS}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#c49245]/70 bg-gradient-to-b from-[#f7dfb0] to-[#dfb162] px-6 py-2.5 font-serif-baskerville text-xs font-semibold tracking-wider text-[#4f1813] uppercase shadow-sm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#76061d] sm:text-sm"
-          >
-            <CalendarPlus className="h-4 w-4 text-[#7b0f0f]" aria-hidden="true" />
-            <span>Download both events (.ics)</span>
-          </button>
         </div>
       </div>
     </section>
