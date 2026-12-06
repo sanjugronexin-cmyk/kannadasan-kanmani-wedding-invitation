@@ -330,7 +330,7 @@ export function ScratchRevealSection() {
               <p className="font-serif-baskerville text-[11px] tracking-[0.22em] text-[#891725] uppercase sm:text-xs">
                 Save the Date
               </p>
-              <p className="font-script-alex mt-1 text-3xl text-[#76061d] sm:text-4xl">
+              <p className="font-serif-baskerville mt-1 text-xl leading-tight font-bold text-[#7b0f0f] sm:text-2xl">
                 14 February 2027
               </p>
               <p className="font-serif-editorial mt-1 text-sm font-semibold text-[#542315] sm:text-base">
