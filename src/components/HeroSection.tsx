@@ -121,7 +121,7 @@ export function HeroSection({ isOpened = true }: HeroSectionProps) {
         {/* Couple Names Lockup */}
         <div className="mt-7 flex w-full flex-col items-center sm:mt-9">
           <h1 className="hero-name-roopa font-script-alex text-[clamp(3rem,14vw,4.5rem)] leading-[0.95] font-normal text-[#76061d] sm:text-[5.5rem] md:text-[6.25rem] lg:text-[7rem]">
-            Kanmani
+            Kannadasan
           </h1>
 
           <div className="hero-weds-row my-2 flex w-full max-w-[310px] items-center justify-center gap-3 sm:max-w-[380px] sm:gap-5">
@@ -145,7 +145,7 @@ export function HeroSection({ isOpened = true }: HeroSectionProps) {
           </div>
 
           <p className="hero-name-anoop font-script-alex text-[clamp(3rem,14vw,4.5rem)] leading-[0.95] font-normal text-[#76061d] sm:text-[5.5rem] md:text-[6.25rem] lg:text-[7rem]">
-            Kannadasan
+            Kanmani
           </p>
         </div>
 

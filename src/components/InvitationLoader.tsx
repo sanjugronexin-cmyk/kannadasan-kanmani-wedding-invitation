@@ -440,7 +440,7 @@ export function InvitationLoader({
                 type="button"
                 onClick={handleOpen}
                 disabled={phase !== "idle"}
-                aria-label="Open Kanmani and Kannadasan wedding invitation"
+                aria-label="Open Kannadasan and Kanmani wedding invitation"
                 className="group relative flex h-full w-full cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#76061d]"
               >
                 <span

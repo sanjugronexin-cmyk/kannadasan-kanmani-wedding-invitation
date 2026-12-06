@@ -3,6 +3,22 @@ import { Calendar, Clock, CalendarPlus } from 'lucide-react';
 import { gsap } from '../lib/gsap';
 import { FlourishDivider } from './FlourishDivider';
 
+const calendarEvents = [
+  { title: 'Reception', date: '20270213', nextDate: '20270214' },
+  { title: 'Wedding', date: '20270214', nextDate: '20270215' },
+];
+const venue = 'V S Chellam Century Hall, Madurai';
+
+function googleCalendarUrl({ title, date, nextDate }: (typeof calendarEvents)[number]) {
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: `${title} - Kannadasan & Kanmani`,
+    dates: `${date}/${nextDate}`,
+    location: venue,
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
+}
+
 interface EventPlaqueProps {
   title: string;
   illustrationSrc: string;
@@ -176,16 +192,14 @@ export function CelebrationSection() {
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Kanmani and Kannadasan Wedding//EN',
-      ...[
-        { date: '20270213', title: 'Reception' },
-        { date: '20270214', title: 'Wedding' },
-      ].flatMap(({ date, title }) => [
+      'PRODID:-//Kannadasan and Kanmani Wedding//EN',
+      ...calendarEvents.flatMap(({ date, nextDate, title }) => [
         'BEGIN:VEVENT',
         `UID:kanmani-kannadasan-${date}@wedding`,
         `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, '')}`,
         `DTSTART;VALUE=DATE:${date}`,
-        `SUMMARY:${title} - Kanmani & Kannadasan`,
+        `DTEND;VALUE=DATE:${nextDate}`,
+        `SUMMARY:${title} - Kannadasan & Kanmani`,
         'LOCATION:V S Chellam Century Hall\\, Madurai',
         'END:VEVENT',
       ]),
@@ -196,11 +210,11 @@ export function CelebrationSection() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'Kanmani-Kannadasan-Wedding.ics';
+    link.download = 'Kannadasan-Kanmani-Wedding.ics';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
   };
 
   return (
@@ -256,14 +270,29 @@ export function CelebrationSection() {
           />
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-10 flex flex-wrap justify-center gap-3" aria-label="Add to Google Calendar">
+          {calendarEvents.map((event) => (
+            <a
+              key={event.date}
+              href={googleCalendarUrl(event)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#c49245]/70 bg-gradient-to-b from-[#f7dfb0] to-[#dfb162] px-4 py-2.5 font-serif-baskerville text-xs font-semibold text-[#4f1813] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#76061d]"
+              aria-label={`Add ${event.title} to Google Calendar`}
+            >
+              <CalendarPlus className="h-4 w-4 text-[#7b0f0f]" aria-hidden="true" />
+              {event.title} · Google Calendar
+            </a>
+          ))}
+        </div>
+        <div className="mt-3 flex justify-center">
           <button
             type="button"
             onClick={handleDownloadICS}
             className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#c49245]/70 bg-gradient-to-b from-[#f7dfb0] to-[#dfb162] px-6 py-2.5 font-serif-baskerville text-xs font-semibold tracking-wider text-[#4f1813] uppercase shadow-sm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#76061d] sm:text-sm"
           >
             <CalendarPlus className="h-4 w-4 text-[#7b0f0f]" aria-hidden="true" />
-            <span>Save Date to Calendar</span>
+            <span>Download both events (.ics)</span>
           </button>
         </div>
       </div>

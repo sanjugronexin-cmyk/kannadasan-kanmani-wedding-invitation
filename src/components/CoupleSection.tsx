@@ -128,46 +128,6 @@ export function CoupleSection() {
 
         {/* Couple Cards: Single column on mobile (360-430), 2-column on tablet & desktop */}
         <div className="couple-grid mt-10 grid grid-cols-1 gap-12 md:mt-14 md:grid-cols-2 md:gap-10 lg:gap-16">
-          {/* Kanmani */}
-          <article className="couple-card-roopa flex flex-col items-center">
-            <div className="relative inline-block">
-              <img
-                src="/assets/canva/MAHb0xV6UY4.png"
-                alt=""
-                aria-hidden="true"
-                referrerPolicy="no-referrer"
-                className="pointer-events-none absolute -top-3 -left-2 z-10 w-8 select-none sm:w-9"
-              />
-              {weddingPhotos.bride && (<img
-                src={weddingPhotos.bride}
-                alt="Portrait of Kanmani"
-                referrerPolicy="no-referrer"
-                className="h-auto w-56 rounded-2xl object-contain transition-transform duration-300 hover:scale-[1.02] sm:w-64 md:w-72"
-              />)}
-              <img
-                src="/assets/canva/MAHb025DFhk.png"
-                alt=""
-                aria-hidden="true"
-                referrerPolicy="no-referrer"
-                className="pointer-events-none absolute -bottom-3 -left-10 z-0 w-10 select-none"
-              />
-            </div>
-
-            <h3 className="font-script-vibes mt-4 text-4xl text-[#891725] sm:text-5xl">
-              Kanmani
-            </h3>
-            <img
-              src="/assets/canva/MAHb08-Rn4M.png"
-              alt=""
-              aria-hidden="true"
-              referrerPolicy="no-referrer"
-              className="mt-0.5 h-auto w-28 select-none"
-            />
-            <p className="font-serif-editorial mt-3 max-w-[300px] text-base leading-relaxed text-[#4b3825] sm:max-w-[340px] sm:text-lg">
-              The Bride
-            </p>
-          </article>
-
           {/* Kannadasan */}
           <article className="couple-card-anoop flex flex-col items-center">
             <div className="relative inline-block">
@@ -205,6 +165,46 @@ export function CoupleSection() {
             />
             <p className="font-serif-editorial mt-3 max-w-[310px] text-base leading-relaxed text-[#4b3825] sm:max-w-[360px] sm:text-lg">
               The Groom
+            </p>
+          </article>
+
+          {/* Kanmani */}
+          <article className="couple-card-roopa flex flex-col items-center">
+            <div className="relative inline-block">
+              <img
+                src="/assets/canva/MAHb0xV6UY4.png"
+                alt=""
+                aria-hidden="true"
+                referrerPolicy="no-referrer"
+                className="pointer-events-none absolute -top-3 -left-2 z-10 w-8 select-none sm:w-9"
+              />
+              {weddingPhotos.bride && (<img
+                src={weddingPhotos.bride}
+                alt="Portrait of Kanmani"
+                referrerPolicy="no-referrer"
+                className="h-auto w-56 rounded-2xl object-contain transition-transform duration-300 hover:scale-[1.02] sm:w-64 md:w-72"
+              />)}
+              <img
+                src="/assets/canva/MAHb025DFhk.png"
+                alt=""
+                aria-hidden="true"
+                referrerPolicy="no-referrer"
+                className="pointer-events-none absolute -bottom-3 -left-10 z-0 w-10 select-none"
+              />
+            </div>
+
+            <h3 className="font-script-vibes mt-4 text-4xl text-[#891725] sm:text-5xl">
+              Kanmani
+            </h3>
+            <img
+              src="/assets/canva/MAHb08-Rn4M.png"
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              className="mt-0.5 h-auto w-28 select-none"
+            />
+            <p className="font-serif-editorial mt-3 max-w-[300px] text-base leading-relaxed text-[#4b3825] sm:max-w-[340px] sm:text-lg">
+              The Bride
             </p>
           </article>
         </div>

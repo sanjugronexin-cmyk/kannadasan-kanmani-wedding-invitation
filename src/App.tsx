@@ -108,7 +108,7 @@ export default function App() {
             We look forward to celebrating with you.
           </p>
           <p className="font-script-alex text-2xl text-[#76061d]">
-            Kanmani &amp; Kannadasan
+            Kannadasan &amp; Kanmani
           </p>
 
           <p className="font-serif-baskerville mt-1 text-xs tracking-[0.18em] text-[#542315]/80 uppercase">

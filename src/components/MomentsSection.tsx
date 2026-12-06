@@ -14,14 +14,14 @@ interface MomentPhoto {
 }
 
 const MOMENT_PHOTOS: MomentPhoto[] = [
-  { id: 'gallery-01', src: weddingPhotos['gallery-01'], cropPosition: '50% 52%', alt: 'Kanmani and Kannadasan', caption: 'A moment together' },
-  { id: 'gallery-02', src: weddingPhotos['gallery-02'], cropPosition: '50% 25%', alt: 'Kanmani and Kannadasan', caption: 'Making memories together' },
-  { id: 'gallery-03', src: weddingPhotos['gallery-03'], cropPosition: '50% 29%', alt: 'Kanmani and Kannadasan', caption: 'An everyday memory' },
-  { id: 'gallery-04', src: weddingPhotos['gallery-04'], cropPosition: '50% 28%', alt: 'Kanmani and Kannadasan', caption: 'Together for the occasion' },
-  { id: 'gallery-05', src: weddingPhotos['gallery-05'], cropPosition: '78% 50%', alt: 'Kanmani and Kannadasan', caption: 'A quiet moment together' },
-  { id: 'marathon', src: weddingPhotos['marathon'], cropPosition: '50% 43%', alt: 'Kanmani and Kannadasan', caption: 'we never thought this marathon going to be lifetime run😊' },
-  { id: 'first-meeting', src: weddingPhotos['first-meeting'], cropPosition: '50% 55%', alt: 'Kanmani and Kannadasan', caption: 'Our first meeting at her home town - can’t say it’s a professional or personal meeting 😃' },
-  { id: 'independence-day', src: weddingPhotos['independence-day'], cropPosition: '50% 49%', alt: 'Kanmani and Kannadasan', caption: 'Both are in an Independence Day Celebration but secretly we know we both are dependent 😊' },
+  { id: 'gallery-01', src: weddingPhotos['gallery-01'], cropPosition: '50% 52%', alt: 'Kannadasan and Kanmani', caption: 'A moment together' },
+  { id: 'gallery-02', src: weddingPhotos['gallery-02'], cropPosition: '50% 25%', alt: 'Kannadasan and Kanmani', caption: 'Making memories together' },
+  { id: 'gallery-03', src: weddingPhotos['gallery-03'], cropPosition: '50% 29%', alt: 'Kannadasan and Kanmani', caption: 'An everyday memory' },
+  { id: 'gallery-04', src: weddingPhotos['gallery-04'], cropPosition: '50% 28%', alt: 'Kannadasan and Kanmani', caption: 'Together for the occasion' },
+  { id: 'gallery-05', src: weddingPhotos['gallery-05'], cropPosition: '78% 50%', alt: 'Kannadasan and Kanmani', caption: 'A quiet moment together' },
+  { id: 'marathon', src: weddingPhotos['marathon'], cropPosition: '50% 43%', alt: 'Kannadasan and Kanmani', caption: 'we never thought this marathon going to be lifetime run😊' },
+  { id: 'first-meeting', src: weddingPhotos['first-meeting'], cropPosition: '50% 55%', alt: 'Kannadasan and Kanmani', caption: 'Our first meeting at her home town - can’t say it’s a professional or personal meeting 😃' },
+  { id: 'independence-day', src: weddingPhotos['independence-day'], cropPosition: '50% 49%', alt: 'Kannadasan and Kanmani', caption: 'Both are in an Independence Day Celebration but secretly we know we both are dependent 😊' },
 ].filter((photo) => Boolean(photo.src));
 
 const AUTO_SCROLL_MS = 5000;
