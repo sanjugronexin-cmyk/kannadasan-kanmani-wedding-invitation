@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-ivory: #f9e8d9;
+    --bg-blush: #f3dcd1;
+    --ink-crimson: #76061d;
+    --ink-burgundy: #891725;
+    --ink-ruby: #66080b;
+    --ink-umber: #542315;
+    --ink-espresso: #3f2110;
+    --ink-gold: #9f6826;
+    --ink-amber: #bd7b27;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #f9e8d9;
+    color: #542315;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f9e8d9;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-script-alex {
+  font-family: 'Alex Brush', cursive;
+}
+
+.font-script-vibes {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-serif-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-serif-baskerville {
+  font-family: 'Libre Baskerville', Georgia, serif;
+}
+
+.font-serif-newsreader {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-serif-cardo {
+  font-family: 'Cardo', Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes candlelight-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(245, 185, 92, 0.35));
+    opacity: 0.96;
+  }
+  50% {
+    filter: drop-shadow(0 0 16px rgba(245, 185, 92, 0.6));
+    opacity: 1;
+  }
+}
+
+.animate-candlelight {
+  animation: candlelight-glow 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-candlelight {
+    animation: none;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Kanmani weds Kannadasan - Wedding Invitation",
+  "description": "Interactive wedding invitation for Kanmani and Kannadasan celebrating their wedding ceremony and reception on 13 and 14 February 2027 at V S Chellam Century Hall, Madurai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
