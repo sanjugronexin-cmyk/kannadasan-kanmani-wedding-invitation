@@ -13,10 +13,11 @@ import { gsap, prefersReducedMotion } from "../lib/gsap";
 
 interface InvitationLoaderProps {
   websiteRef: RefObject<HTMLDivElement | null>;
+  onStart: () => void;
   onOpened: () => void;
 }
 
-const VIDEO_ASPECT = 9 / 16; // 720x1280 source envelope-opening video (~5.03s)
+const VIDEO_ASPECT = 9 / 16;
 
 interface ViewportMetrics {
   vw: number;
@@ -27,7 +28,7 @@ function computeVideoFrameGeometry(vw: number, vh: number) {
   const isMobilePortrait = vw < 640 && vh >= vw;
 
   if (isMobilePortrait) {
-    // Edge-to-edge full-screen cover on mobile portrait so the wax seal & R&A stay dead-center
+    // Center the video in an edge-to-edge mobile portrait cover.
     let boxW = vh * VIDEO_ASPECT;
     let boxH = vh;
     if (boxW < vw) {
@@ -112,13 +113,13 @@ function EmbossedSideLeaves() {
 
 export function InvitationLoader({
   websiteRef,
+  onStart,
   onOpened,
 }: InvitationLoaderProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const sealPromptRef = useRef<HTMLDivElement>(null);
-  const sealOverlayRef = useRef<HTMLDivElement>(null);
   const bloomRef = useRef<HTMLDivElement>(null);
   const hasTriggeredRevealRef = useRef(false);
 
@@ -167,7 +168,7 @@ export function InvitationLoader({
     return () => ctx.revert();
   }, [websiteRef]);
 
-  // Entrance & ambient wax-seal ring pulse on the closed video cover
+  // Fade in the opening frame.
   useEffect(() => {
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
@@ -179,22 +180,6 @@ export function InvitationLoader({
           ease: "power2.out",
         });
 
-        gsap.from(".loader-monogram", {
-          opacity: 0,
-          scale: 0.88,
-          duration: 0.6,
-          delay: 0.14,
-          ease: "power3.out",
-        });
-
-        gsap.to(".loader-seal-ring", {
-          scale: 1.08,
-          opacity: 0.25,
-          duration: 1.9,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-        });
       });
     }, overlayRef);
 
@@ -263,6 +248,7 @@ export function InvitationLoader({
 
   const handleOpen = async () => {
     if (phase !== "idle") return;
+    onStart();
 
     if (prefersReducedMotion()) {
       triggerWebsiteReveal();
@@ -271,8 +257,8 @@ export function InvitationLoader({
 
     setPhase("playing");
 
-    // Quickly dissolve the monogram & CTA button before the 3D envelope seal lifts in the video
-    gsap.to([sealPromptRef.current, sealOverlayRef.current], {
+    // Fade the button out as the opening video starts.
+    gsap.to(sealPromptRef.current, {
       opacity: 0,
       scale: 0.96,
       duration: 0.22,
@@ -280,7 +266,7 @@ export function InvitationLoader({
     });
 
     const videoEl = videoRef.current;
-    if (!videoEl) {
+    if (!videoEl || videoEl.error) {
       triggerWebsiteReveal();
       return;
     }
@@ -306,7 +292,7 @@ export function InvitationLoader({
       const duration =
         Number.isFinite(videoEl.duration) && videoEl.duration > 0
           ? videoEl.duration
-          : 5.03;
+          : 8.043;
       const t = videoEl.currentTime;
 
       if (bloomRef.current) {
@@ -315,11 +301,6 @@ export function InvitationLoader({
         const normalized =
           t >= bloomStart ? Math.min(1, (t - bloomStart) / bloomSpan) : 0;
         bloomRef.current.style.opacity = normalized.toFixed(3);
-      }
-
-      if (t >= duration - 0.14) {
-        triggerWebsiteReveal();
-        return;
       }
 
       rafId = window.requestAnimationFrame(syncPlayback);
@@ -357,9 +338,7 @@ export function InvitationLoader({
       }
     : {};
 
-  // Proportional monogram & button sizes synced to the video's rendered width
-  const monogramLetterSize = `${Math.max(24, Math.min(48, geom.boxW * 0.092))}px`;
-  const monogramAmpSize = `${Math.max(12, Math.min(22, geom.boxW * 0.044))}px`;
+  // Keep the button size proportional to the rendered video.
   const buttonFontSize = `${Math.max(10.5, Math.min(13, geom.boxW * 0.028))}px`;
 
   return (
@@ -381,12 +360,12 @@ export function InvitationLoader({
         role="dialog"
         aria-modal="true"
         aria-label="Wedding Invitation Envelope"
-        className="fixed inset-0 z-50 overflow-hidden"
+        onClick={handleOpen}
+        className={`fixed inset-0 z-50 overflow-hidden ${phase === "idle" ? "cursor-pointer" : ""}`}
       >
         <div
           className="loader-envelope-frame relative h-[100dvh] w-full overflow-hidden"
           style={{
-            // Sampled directly from frame 0 of envelope-vid_25ebef5e.mp4 for seamless wide-screen edges
             background:
               "linear-gradient(180deg, #f4eee7 0%, #efe9e2 52%, #e7e3d9 100%)",
           }}
@@ -399,12 +378,14 @@ export function InvitationLoader({
             <div className="relative h-full w-full" style={sideFeatherStyle}>
               <video
                 ref={videoRef}
-                src="/assets/audio/envelope-vid.mp4#t=0.001"
+                src="/assets/audio/invitation-opening.mp4#t=0.001"
                 muted
                 playsInline
                 preload="auto"
                 onEnded={triggerWebsiteReveal}
-                onError={triggerWebsiteReveal}
+                onError={() => {
+                  if (phase === "playing") triggerWebsiteReveal();
+                }}
                 className="h-full w-full object-cover select-none"
               />
             </div>
@@ -422,54 +403,7 @@ export function InvitationLoader({
             }}
           />
 
-          {/* Interactive R & A Monogram locked to the blank circular wax seal on Frame 0 */}
           <div style={videoFrameStyle} className="pointer-events-none z-30">
-            <div
-              ref={sealOverlayRef}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 ${
-                phase === "idle" ? "pointer-events-auto" : "pointer-events-none"
-              }`}
-              style={{
-                left: "50%",
-                top: "58%",
-                width: "34%",
-                aspectRatio: "1 / 1",
-              }}
-            >
-              <button
-                type="button"
-                onClick={handleOpen}
-                disabled={phase !== "idle"}
-                aria-label="Open Kannadasan and Kanmani wedding invitation"
-                className="group relative flex h-full w-full cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#76061d]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="loader-seal-ring pointer-events-none absolute inset-[2%] rounded-full border border-[#b4746e]/45"
-                />
-                <span className="loader-monogram flex items-baseline justify-center gap-0.5 transition-transform duration-200 group-hover:scale-105 group-active:scale-95">
-                  <span
-                    className="font-script-alex leading-none text-[#7a1e28] drop-shadow-[0_1px_1px_rgba(255,255,255,0.7)]"
-                    style={{ fontSize: monogramLetterSize }}
-                  >
-                    K
-                  </span>
-                  <span
-                    className="font-serif-editorial mx-0.5 leading-none italic text-[#9f6826]"
-                    style={{ fontSize: monogramAmpSize }}
-                  >
-                    &amp;
-                  </span>
-                  <span
-                    className="font-script-alex leading-none text-[#7a1e28] drop-shadow-[0_1px_1px_rgba(255,255,255,0.7)]"
-                    style={{ fontSize: monogramLetterSize }}
-                  >
-                    K
-                  </span>
-                </span>
-              </button>
-            </div>
-
             {/* Responsive Tap to Open CTA centered cleanly beneath the wax seal */}
             <div
               ref={sealPromptRef}
@@ -480,7 +414,6 @@ export function InvitationLoader({
             >
               <button
                 type="button"
-                onClick={handleOpen}
                 disabled={phase !== "idle"}
                 style={{ fontSize: buttonFontSize }}
                 className="group flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-full border border-[#d6a9a2]/90 bg-gradient-to-b from-[#fff9f6] to-[#faeae6] px-6 py-2.5 font-serif-baskerville font-medium tracking-[0.18em] whitespace-nowrap text-[#6d2229] uppercase shadow-[0_6px_18px_-4px_rgba(118,6,29,0.18)] transition-all duration-200 hover:scale-[1.03] hover:from-[#fff5f1] hover:to-[#f8e1dc] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#76061d]"

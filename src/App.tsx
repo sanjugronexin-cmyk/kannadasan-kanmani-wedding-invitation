@@ -1,6 +1,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
+import { Volume2, VolumeX } from 'lucide-react';
 import { gsap, prefersReducedMotion, ScrollTrigger } from './lib/gsap';
 
 import { InvitationLoader } from './components/InvitationLoader';
@@ -17,6 +18,19 @@ import { VenueSection } from './components/VenueSection';
 export default function App() {
   const [isInvitationOpened, setIsInvitationOpened] = useState(false);
   const websiteRef = useRef<HTMLDivElement>(null);
+  const musicRef = useRef<HTMLAudioElement>(null);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+
+  const startMusic = useCallback(() => {
+    musicRef.current?.play().catch(() => setIsMusicPlaying(false));
+  }, []);
+
+  const toggleMusic = () => {
+    const music = musicRef.current;
+    if (!music) return;
+    if (music.paused) startMusic();
+    else music.pause();
+  };
 
   // Lock scrolling until the invitation is opened.
   useLayoutEffect(() => {
@@ -67,11 +81,30 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#f9e8d9] text-[#542315] selection:bg-[#891725]/15 selection:text-[#76061d]">
+      <audio
+        ref={musicRef}
+        src="/assets/audio/wedding-music.mp3"
+        preload="none"
+        loop
+        onPlay={() => setIsMusicPlaying(true)}
+        onPause={() => setIsMusicPlaying(false)}
+      />
+      {isInvitationOpened && (
+        <button
+          type="button"
+          onClick={toggleMusic}
+          aria-label={isMusicPlaying ? 'Pause background music' : 'Play background music'}
+          className="fixed bottom-4 left-4 z-40 grid size-11 place-items-center rounded-full border border-[#d6a9a2] bg-[#fff9f6] text-[#76061d] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#76061d]"
+        >
+          {isMusicPlaying ? <Volume2 className="size-5" /> : <VolumeX className="size-5" />}
+        </button>
+      )}
 
       {/* Invitation video loader */}
       {!isInvitationOpened && (
         <InvitationLoader
           websiteRef={websiteRef}
+          onStart={startMusic}
           onOpened={handleInvitationOpened}
         />
       )}
