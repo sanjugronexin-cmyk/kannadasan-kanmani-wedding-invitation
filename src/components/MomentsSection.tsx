@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Maximize2, X } from 'lucide-react';
 import { weddingPhotos } from '../lib/weddingPhotos';
+import { gsap } from '../lib/gsap';
 
 interface MomentPhoto {
   id: string;
@@ -29,7 +30,7 @@ function PhotoCard({ photo, onOpen, showCaption = false }: {
   showCaption?: boolean;
 }) {
   return (
-    <figure className={`rounded-[1.5rem] border border-[#c89643]/50 bg-[#fff9f2] p-2 shadow-[0_12px_32px_#64203614] sm:p-3 ${photo.landscape ? 'sm:col-span-2' : ''}`}>
+    <figure data-gallery-reveal className={`rounded-[1.5rem] border border-[#c89643]/50 bg-[#fff9f2] p-2 shadow-[0_12px_32px_#64203614] sm:p-3 ${photo.landscape ? 'sm:col-span-2' : ''}`}>
       <button
         type="button"
         onClick={() => onOpen(photo)}
@@ -60,6 +61,35 @@ function PhotoCard({ photo, onOpen, showCaption = false }: {
 export function MomentsSection() {
   const [selectedPhoto, setSelectedPhoto] = useState<MomentPhoto | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const galleryRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const motion = gsap.matchMedia();
+    motion.add('(prefers-reduced-motion: no-preference)', (context) => {
+      const cards = galleryRef.current?.querySelectorAll('[data-gallery-reveal]');
+      if (!cards || typeof IntersectionObserver === 'undefined') return;
+
+      const observer = new IntersectionObserver((entries) => {
+        const visibleCards = entries.filter((entry) => entry.isIntersecting);
+        if (!visibleCards.length) return;
+        visibleCards.forEach((entry) => observer.unobserve(entry.target));
+        context.add(() => {
+          gsap.from(visibleCards.map((entry) => entry.target), {
+            y: 34,
+            opacity: 0,
+            duration: 0.7,
+            stagger: 0.09,
+            ease: 'power2.out',
+            clearProps: 'opacity,transform',
+          });
+        });
+      }, { threshold: 0.12 });
+
+      cards.forEach((card) => observer.observe(card));
+      return () => observer.disconnect();
+    });
+    return () => motion.revert();
+  }, []);
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
@@ -75,7 +105,7 @@ export function MomentsSection() {
   }, [selectedPhoto]);
 
   return (
-    <section id="moments" aria-labelledby="moments-title" className="bg-gradient-to-b from-[#f9e8d9] via-[#fbefe6] to-[#f9e8d9] px-3 py-16 text-center sm:px-6 sm:py-24">
+    <section ref={galleryRef} id="moments" aria-labelledby="moments-title" className="bg-gradient-to-b from-[#f9e8d9] via-[#fbefe6] to-[#f9e8d9] px-3 py-16 text-center sm:px-6 sm:py-24">
       <div className="mx-auto max-w-[1040px]">
         <p className="font-serif-baskerville text-xs tracking-[0.28em] text-[#76061d] uppercase">Captured Moments</p>
         <h2 id="moments-title" className="mt-4 font-serif-baskerville text-4xl text-[#321b0f] sm:text-5xl">

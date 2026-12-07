@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { gsap } from '../lib/gsap';
 
 interface HeroSectionProps {
@@ -9,16 +9,17 @@ export function HeroSection({ isOpened = true }: HeroSectionProps) {
   const artworkRef = useRef<HTMLImageElement>(null);
   const sparkleRef = useRef<HTMLSpanElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpened) return;
 
     const motion = gsap.matchMedia();
     motion.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(artworkRef.current, { opacity: 0, scale: 1.025 }, {
+      gsap.fromTo(artworkRef.current, { opacity: 0.2, y: 36, scale: 0.975 }, {
         opacity: 1,
+        y: 0,
         scale: 1,
-        duration: 1.25,
-        ease: 'power2.out',
+        duration: 0.95,
+        ease: 'power3.out',
         clearProps: 'opacity,transform',
       });
 

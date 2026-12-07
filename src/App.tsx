@@ -17,7 +17,6 @@ import { VenueSection } from './components/VenueSection';
 
 export default function App() {
   const [isInvitationOpened, setIsInvitationOpened] = useState(false);
-  const websiteRef = useRef<HTMLDivElement>(null);
   const musicRef = useRef<HTMLAudioElement>(null);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
 
@@ -103,7 +102,6 @@ export default function App() {
       {/* Invitation video loader */}
       {!isInvitationOpened && (
         <InvitationLoader
-          websiteRef={websiteRef}
           onStart={startMusic}
           onOpened={handleInvitationOpened}
         />
@@ -111,7 +109,6 @@ export default function App() {
 
       {/* Wedding website - hidden from the very first render */}
       <div
-        ref={websiteRef}
         className={`relative bg-[#f9e8d9] ${
           !isInvitationOpened
             ? 'z-40 h-[100dvh] overflow-hidden'

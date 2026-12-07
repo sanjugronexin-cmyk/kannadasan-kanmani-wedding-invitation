@@ -1,10 +1,8 @@
 import {
   type CSSProperties,
-  type RefObject,
   useCallback,
   useEffect,
   useId,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -12,7 +10,6 @@ import {
 import { gsap, prefersReducedMotion } from "../lib/gsap";
 
 interface InvitationLoaderProps {
-  websiteRef: RefObject<HTMLDivElement | null>;
   onStart: () => void;
   onOpened: () => void;
 }
@@ -112,18 +109,15 @@ function EmbossedSideLeaves() {
 }
 
 export function InvitationLoader({
-  websiteRef,
   onStart,
   onOpened,
 }: InvitationLoaderProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const backdropRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const sealPromptRef = useRef<HTMLDivElement>(null);
-  const bloomRef = useRef<HTMLDivElement>(null);
   const hasTriggeredRevealRef = useRef(false);
 
-  const [phase, setPhase] = useState<"idle" | "playing" | "revealing">("idle");
+  const [phase, setPhase] = useState<"idle" | "playing">("idle");
 
   const [viewport, setViewport] = useState<ViewportMetrics>(() => {
     if (typeof window === "undefined") return { vw: 1280, vh: 800 };
@@ -150,24 +144,6 @@ export function InvitationLoader({
     [viewport.vw, viewport.vh],
   );
 
-  // Position the real website cleanly behind the envelope portal before first paint
-  useLayoutEffect(() => {
-    const siteEl = websiteRef.current;
-    if (!siteEl) return;
-
-    const ctx = gsap.context(() => {
-      gsap.set(siteEl, {
-        autoAlpha: 0,
-        scale: 0.94,
-        y: 22,
-        transformOrigin: "50% 42%",
-        overflow: "hidden",
-      });
-    });
-
-    return () => ctx.revert();
-  }, [websiteRef]);
-
   // Fade in the opening frame.
   useEffect(() => {
     const mm = gsap.matchMedia();
@@ -192,59 +168,9 @@ export function InvitationLoader({
   const triggerWebsiteReveal = useCallback(() => {
     if (hasTriggeredRevealRef.current) return;
     hasTriggeredRevealRef.current = true;
-    setPhase("revealing");
-
-    const siteEl = websiteRef.current;
-
-    if (prefersReducedMotion()) {
-      if (siteEl) {
-        gsap.set(siteEl, { clearProps: "transform,opacity,overflow" });
-      }
-      onOpened();
-      return;
-    }
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        if (siteEl) {
-          gsap.set(siteEl, { clearProps: "transform,opacity,overflow" });
-        }
-        onOpened();
-      },
-    });
-
-    // Cross-dissolve the sunlit opened-envelope bloom into the scaling live wedding website
-    tl.to(
-      siteEl,
-      {
-        autoAlpha: 1,
-        scale: 1,
-        y: 0,
-        duration: 0.82,
-        ease: "power3.out",
-      },
-      0,
-    )
-      .to(
-        overlayRef.current,
-        {
-          opacity: 0,
-          scale: 1.04,
-          duration: 0.72,
-          ease: "power2.inOut",
-        },
-        0.06,
-      )
-      .to(
-        backdropRef.current,
-        {
-          opacity: 0,
-          duration: 0.6,
-          ease: "power2.out",
-        },
-        0.15,
-      );
-  }, [onOpened, websiteRef]);
+    videoRef.current?.pause();
+    onOpened();
+  }, [onOpened]);
 
   const handleOpen = async () => {
     if (phase !== "idle") return;
@@ -280,46 +206,12 @@ export function InvitationLoader({
     }
   };
 
-  // Track video playback at 60fps to bloom wide-screen light smoothly and hand off right at the white-gold finale
+  // Keep a stalled intro from trapping guests on the cover.
   useEffect(() => {
     if (phase !== "playing") return;
-
-    let rafId = 0;
-    const syncPlayback = () => {
-      const videoEl = videoRef.current;
-      if (!videoEl || hasTriggeredRevealRef.current) return;
-
-      const duration =
-        Number.isFinite(videoEl.duration) && videoEl.duration > 0
-          ? videoEl.duration
-          : 8.043;
-      const t = videoEl.currentTime;
-
-      if (bloomRef.current) {
-        const bloomStart = Math.max(0, duration - 1.45);
-        const bloomSpan = 1.05;
-        const normalized =
-          t >= bloomStart ? Math.min(1, (t - bloomStart) / bloomSpan) : 0;
-        bloomRef.current.style.opacity = normalized.toFixed(3);
-      }
-
-      rafId = window.requestAnimationFrame(syncPlayback);
-    };
-
-    rafId = window.requestAnimationFrame(syncPlayback);
-    return () => window.cancelAnimationFrame(rafId);
+    const timeout = window.setTimeout(triggerWebsiteReveal, 5200);
+    return () => window.clearTimeout(timeout);
   }, [phase, triggerWebsiteReveal]);
-
-  const handleSkip = () => {
-    const videoEl = videoRef.current;
-    if (videoEl) {
-      videoEl.pause();
-    }
-    if (bloomRef.current) {
-      bloomRef.current.style.opacity = "1";
-    }
-    triggerWebsiteReveal();
-  };
 
   const videoFrameStyle: CSSProperties = {
     position: "absolute",
@@ -343,17 +235,6 @@ export function InvitationLoader({
 
   return (
     <>
-      {/* Studio warm cream backdrop behind the emerging live website (z-30) */}
-      <div
-        ref={backdropRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-30"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 48%, #fbf6ef 0%, #f4ebe2 60%, #eadfd3 100%)",
-        }}
-      />
-
       {/* Full-viewport Responsive Envelope Video Overlay (z-50) */}
       <div
         ref={overlayRef}
@@ -378,7 +259,7 @@ export function InvitationLoader({
             <div className="relative h-full w-full" style={sideFeatherStyle}>
               <video
                 ref={videoRef}
-                src="/assets/audio/invitation-opening.mp4#t=0.001"
+                src="/assets/audio/invitation-opening-trimmed.mp4#t=0.001"
                 muted
                 playsInline
                 preload="auto"
@@ -390,18 +271,6 @@ export function InvitationLoader({
               />
             </div>
           </div>
-
-          {/* Full-viewport sunlit cream-white radiance synced with the video's final glow */}
-          <div
-            ref={bloomRef}
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 z-20"
-            style={{
-              opacity: 0,
-              background:
-                "radial-gradient(circle at 50% 48%, rgba(252,252,252,0.98) 0%, rgba(251,246,238,0.96) 58%, rgba(249,232,217,0.94) 100%)",
-            }}
-          />
 
           <div style={videoFrameStyle} className="pointer-events-none z-30">
             {/* Responsive Tap to Open CTA centered cleanly beneath the wax seal */}
@@ -443,7 +312,7 @@ export function InvitationLoader({
           {phase === "playing" && (
             <button
               type="button"
-              onClick={handleSkip}
+              onClick={triggerWebsiteReveal}
               className="fixed right-4 bottom-4 z-40 min-h-[44px] cursor-pointer rounded-full border border-[#d6a9a2]/60 bg-[#fff9f6]/80 px-4 py-2 font-serif-baskerville text-xs tracking-[0.16em] text-[#6d2229]/85 uppercase backdrop-blur-sm transition-colors hover:bg-[#fff5f1] hover:text-[#6d2229] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#76061d] sm:right-6 sm:bottom-6"
             >
               Skip
