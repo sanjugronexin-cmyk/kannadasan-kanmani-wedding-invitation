@@ -76,9 +76,9 @@ export function HeroSection({ isOpened = true }: { isOpened?: boolean }) {
         ))}
         <a
           href="#scratch-reveal"
-          className="absolute bottom-3 left-1/2 z-10 flex min-h-11 -translate-x-1/2 flex-col items-center justify-center rounded-full border border-[#be935c]/60 bg-[#fff7ef]/95 px-4 pt-2 pb-1 text-[#76061d] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#76061d] sm:bottom-5"
+          className="absolute top-[81.5%] left-1/2 z-10 flex min-h-12 -translate-x-1/2 flex-col items-center justify-center rounded-full border border-[#be935c]/60 bg-[#fff7ef]/95 px-5 pt-2 pb-1 text-[#76061d] shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#76061d] sm:top-auto sm:bottom-5"
         >
-          <span className="font-serif-baskerville text-[10px] font-semibold tracking-[0.18em] whitespace-nowrap uppercase">
+          <span className="font-serif-baskerville text-xs font-semibold tracking-[0.14em] whitespace-nowrap uppercase">
             Scroll down
           </span>
           <ChevronDown aria-hidden="true" className="mt-1 size-4 motion-safe:animate-bounce" />
