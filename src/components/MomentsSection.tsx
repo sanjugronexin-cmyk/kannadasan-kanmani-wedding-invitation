@@ -19,6 +19,7 @@ const MOMENT_PHOTOS: MomentPhoto[] = [
   { id: 'gallery-03', src: weddingPhotos['gallery-03'], cropPosition: '50% 29%', alt: 'Kannadasan and Kanmani', caption: 'An everyday memory' },
   { id: 'gallery-04', src: weddingPhotos['gallery-04'], cropPosition: '50% 28%', alt: 'Kannadasan and Kanmani', caption: 'Together for the occasion' },
   { id: 'gallery-05', src: weddingPhotos['gallery-05'], cropPosition: '78% 50%', alt: 'Kannadasan and Kanmani', caption: 'A quiet moment together' },
+  { id: 'gallery-06', src: weddingPhotos['gallery-06'], cropPosition: '50% 60%', alt: 'Kannadasan and Kanmani taking a selfie', caption: 'A selfie together' },
   { id: 'marathon', src: weddingPhotos['marathon'], cropPosition: '50% 43%', alt: 'Kannadasan and Kanmani', caption: 'we never thought this marathon going to be lifetime run😊' },
   { id: 'first-meeting', src: weddingPhotos['first-meeting'], cropPosition: '50% 55%', alt: 'Kannadasan and Kanmani', caption: 'Our first meeting at her home town - can’t say it’s a professional or personal meeting 😃' },
   { id: 'independence-day', src: weddingPhotos['independence-day'], cropPosition: '50% 49%', alt: 'Kannadasan and Kanmani', caption: 'Both are in an Independence Day Celebration but secretly we know we both are dependent 😊' },
