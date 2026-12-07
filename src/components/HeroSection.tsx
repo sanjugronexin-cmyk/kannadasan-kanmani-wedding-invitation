@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useRef } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { gsap } from '../lib/gsap';
 
 const ARTWORK = '/assets/western-invitation-hero.png';
@@ -14,7 +15,6 @@ const LAYERS = [
   { id: 'groom', x: 108, y: 960, w: 632, h: 153 },
   { id: 'weds', x: 162, y: 1113, w: 516, h: 65 },
   { id: 'bride', x: 158, y: 1178, w: 517, h: 156 },
-  { id: 'rings', x: 250, y: 1352, w: 302, h: 166 },
 ] as const;
 
 export function HeroSection({ isOpened = true }: { isOpened?: boolean }) {
@@ -27,9 +27,7 @@ export function HeroSection({ isOpened = true }: { isOpened?: boolean }) {
     const motion = gsap.matchMedia();
     motion.add('(prefers-reduced-motion: no-preference)', () => {
       const layers = stage.querySelectorAll('[data-hero-layer]');
-      const rings = stage.querySelector('[data-hero-rings]');
-      const entrance = gsap.timeline();
-      entrance.from(layers, {
+      gsap.from(layers, {
         opacity: 0,
         clipPath: 'inset(22% 0 0 0)',
         duration: 0.55,
@@ -37,16 +35,6 @@ export function HeroSection({ isOpened = true }: { isOpened?: boolean }) {
         ease: 'power2.out',
         clearProps: 'opacity,clipPath',
       });
-      if (rings) {
-        gsap.to(rings, {
-          y: -4,
-          duration: 2.1,
-          delay: entrance.duration(),
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }
     });
     return () => motion.revert();
   }, [isOpened]);
@@ -77,20 +65,24 @@ export function HeroSection({ isOpened = true }: { isOpened?: boolean }) {
             style={{ left: `${x / WIDTH * 100}%`, top: `${y / HEIGHT * 100}%`, width: `${w / WIDTH * 100}%`, height: `${h / HEIGHT * 100}%` }}
           >
             <div
-              data-hero-rings={id === 'rings' ? '' : undefined}
               className="h-full w-full bg-no-repeat"
               style={{
                 backgroundImage: `url(${ARTWORK})`,
                 backgroundSize: `${WIDTH / w * 100}% ${HEIGHT / h * 100}%`,
                 backgroundPosition: `${x / (WIDTH - w) * 100}% ${y / (HEIGHT - h) * 100}%`,
-                ...(id === 'rings' && isOpened ? {
-                  maskImage: 'linear-gradient(to right, transparent, black 8%, black 92%, transparent), linear-gradient(to bottom, transparent, black 8%, black 92%, transparent)',
-                  maskComposite: 'intersect',
-                } : {}),
               }}
             />
           </div>
         ))}
+        <a
+          href="#scratch-reveal"
+          className="absolute bottom-3 left-1/2 z-10 flex min-h-11 -translate-x-1/2 flex-col items-center justify-center rounded-full border border-[#be935c]/60 bg-[#fff7ef]/95 px-4 pt-2 pb-1 text-[#76061d] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#76061d] sm:bottom-5"
+        >
+          <span className="font-serif-baskerville text-[10px] font-semibold tracking-[0.18em] whitespace-nowrap uppercase">
+            Scroll down
+          </span>
+          <ChevronDown aria-hidden="true" className="mt-1 size-4 motion-safe:animate-bounce" />
+        </a>
       </div>
     </section>
   );

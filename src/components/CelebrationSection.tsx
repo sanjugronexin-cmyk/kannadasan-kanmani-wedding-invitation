@@ -2,19 +2,13 @@ import { useEffect, useRef } from 'react';
 import { Calendar, CalendarPlus } from 'lucide-react';
 import { gsap } from '../lib/gsap';
 import { FlourishDivider } from './FlourishDivider';
+import plaqueFrame from '../assets/blank-event-card.png';
 
 const calendarEvents = [
   { title: 'Reception', date: '20270213', nextDate: '20270214' },
   { title: 'Wedding', date: '20270214', nextDate: '20270215' },
 ];
 const venue = 'V S Chellam Century Hall, Madurai';
-const plaqueAssets = import.meta.glob<string>('../assets/blank-event-card.png', {
-  eager: true,
-  import: 'default',
-  query: '?url',
-});
-const plaqueFrame = plaqueAssets['../assets/blank-event-card.png'] ??
-  '/assets/canva/MAHb1qNmBVY.png';
 
 function googleCalendarUrl({ title, date, nextDate }: (typeof calendarEvents)[number]) {
   const params = new URLSearchParams({
@@ -54,11 +48,13 @@ function EventPlaque({
       </div>
 
       {/* Ornate Gold Plaque */}
-      <div className="relative -mt-2 grid min-h-[128px] w-full max-w-[360px] place-items-center sm:min-h-[150px] sm:max-w-[390px]">
+      <div className="relative -mt-2 grid aspect-[1889/832] min-h-[128px] w-full max-w-[360px] place-items-center sm:max-w-[390px]">
         <img
           src={plaqueFrame}
           alt=""
           aria-hidden="true"
+          width={1889}
+          height={832}
           referrerPolicy="no-referrer"
           className="pointer-events-none absolute inset-0 h-full w-full select-none"
         />
