@@ -116,6 +116,7 @@ export function InvitationLoader({
   const videoRef = useRef<HTMLVideoElement>(null);
   const sealPromptRef = useRef<HTMLDivElement>(null);
   const hasTriggeredRevealRef = useRef(false);
+  const hasStartedRef = useRef(false);
 
   const [phase, setPhase] = useState<"idle" | "playing">("idle");
 
@@ -173,7 +174,8 @@ export function InvitationLoader({
   }, [onOpened]);
 
   const handleOpen = async () => {
-    if (phase !== "idle") return;
+    if (hasStartedRef.current || hasTriggeredRevealRef.current) return;
+    hasStartedRef.current = true;
     onStart();
 
     if (prefersReducedMotion()) {
@@ -198,7 +200,6 @@ export function InvitationLoader({
     }
 
     try {
-      videoEl.currentTime = 0;
       videoEl.muted = true;
       await videoEl.play();
     } catch {
@@ -206,11 +207,28 @@ export function InvitationLoader({
     }
   };
 
-  // Keep a stalled intro from trapping guests on the cover.
+  // Open the invitation promptly if playback cannot start or stops advancing.
   useEffect(() => {
     if (phase !== "playing") return;
-    const timeout = window.setTimeout(triggerWebsiteReveal, 5200);
-    return () => window.clearTimeout(timeout);
+    let lastTime = videoRef.current?.currentTime ?? 0;
+    let lastProgressAt = performance.now();
+    const watchdog = window.setInterval(() => {
+      const video = videoRef.current;
+      if (!video) return;
+      const now = performance.now();
+      if (video.currentTime > lastTime) {
+        lastTime = video.currentTime;
+        lastProgressAt = now;
+      }
+      if (video.ended || now - lastProgressAt >= 1500) {
+        triggerWebsiteReveal();
+      }
+    }, 250);
+    const deadline = window.setTimeout(triggerWebsiteReveal, 5200);
+    return () => {
+      window.clearInterval(watchdog);
+      window.clearTimeout(deadline);
+    };
   }, [phase, triggerWebsiteReveal]);
 
   const videoFrameStyle: CSSProperties = {
@@ -259,7 +277,7 @@ export function InvitationLoader({
             <div className="relative h-full w-full" style={sideFeatherStyle}>
               <video
                 ref={videoRef}
-                src="/assets/audio/invitation-opening-trimmed.mp4#t=0.001"
+                src="/assets/audio/invitation-opening-trimmed.mp4"
                 muted
                 playsInline
                 preload="auto"
