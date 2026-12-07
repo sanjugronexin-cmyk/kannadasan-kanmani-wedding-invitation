@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Calendar, Clock, CalendarPlus } from 'lucide-react';
+import { Calendar, CalendarPlus } from 'lucide-react';
 import { gsap } from '../lib/gsap';
 import { FlourishDivider } from './FlourishDivider';
 
@@ -8,6 +8,13 @@ const calendarEvents = [
   { title: 'Wedding', date: '20270214', nextDate: '20270215' },
 ];
 const venue = 'V S Chellam Century Hall, Madurai';
+const plaqueAssets = import.meta.glob<string>('../assets/blank-event-card.png', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+});
+const plaqueFrame = plaqueAssets['../assets/blank-event-card.png'] ??
+  '/assets/canva/MAHb1qNmBVY.png';
 
 function googleCalendarUrl({ title, date, nextDate }: (typeof calendarEvents)[number]) {
   const params = new URLSearchParams({
@@ -24,7 +31,6 @@ interface EventPlaqueProps {
   illustrationSrc: string;
   illustrationAlt: string;
   dateStr: string;
-  timeStr?: string;
   cardClass: string;
 }
 
@@ -33,7 +39,6 @@ function EventPlaque({
   illustrationSrc,
   illustrationAlt,
   dateStr,
-  timeStr,
   cardClass,
 }: EventPlaqueProps) {
   return (
@@ -49,17 +54,17 @@ function EventPlaque({
       </div>
 
       {/* Ornate Gold Plaque */}
-      <div className="relative -mt-2 w-full max-w-[320px] sm:max-w-[360px]">
+      <div className="relative -mt-2 grid min-h-[128px] w-full max-w-[360px] place-items-center sm:min-h-[150px] sm:max-w-[390px]">
         <img
-          src="/assets/canva/MAHb1qNmBVY.png"
+          src={plaqueFrame}
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"
-          className="h-auto w-full select-none drop-shadow-md"
+          className="pointer-events-none absolute inset-0 h-full w-full select-none"
         />
 
         {/* Overlay content inside plaque */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center px-6 py-3 text-center">
+        <div className="relative flex w-full flex-col items-center px-[12%] pt-4 pb-6 text-center">
           <img
             src="/assets/canva/MAHb1gyJFi8.png"
             alt=""
@@ -68,38 +73,18 @@ function EventPlaque({
             className="h-auto w-6 select-none sm:w-7"
           />
 
-          <h3 className="font-serif-baskerville mt-0.5 text-sm font-semibold tracking-[0.26em] text-[#7b0f0f] uppercase sm:text-base">
+          <h3 className="font-serif-baskerville mt-1 text-sm font-bold tracking-[0.22em] text-[#7b0f0f] uppercase sm:text-base">
             {title}
           </h3>
 
-          <img
-            src="/assets/canva/MAHb1jn46wI.png"
-            alt=""
-            aria-hidden="true"
-            referrerPolicy="no-referrer"
-            className="my-1 h-auto w-6 select-none"
-          />
-
-          <div className="mt-1 w-full max-w-[215px] space-y-1.5 text-xs text-[#2b1511] sm:max-w-[240px] sm:text-sm">
-            <div className="grid grid-cols-[16px_1fr_auto] items-center gap-2 border-b border-[#9f6826]/25 pb-1">
-              <Calendar className="h-3.5 w-3.5 text-[#7b0f0f]" aria-hidden="true" />
-              <span className="font-serif-baskerville text-left font-bold tracking-wider text-[#7b0f0f]">
-                DATE :
-              </span>
-              <span className="font-serif-baskerville text-lg leading-tight font-bold whitespace-nowrap text-[#7b0f0f] tabular-nums sm:text-2xl">
-                {dateStr}
-              </span>
-            </div>
-
-            {timeStr && (<div className="grid grid-cols-[16px_1fr_auto] items-center gap-2">
-              <Clock className="h-3.5 w-3.5 text-[#7b0f0f]" aria-hidden="true" />
-              <span className="font-serif-baskerville text-left font-medium tracking-wider text-[#7b0f0f]">
-                TIME
-              </span>
-              <span className="font-serif-editorial tabular-nums font-semibold tracking-wide text-[#2b1511]">
-                {timeStr}
-              </span>
-            </div>)}
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 font-serif-baskerville font-bold text-[#7b0f0f]">
+            <span className="inline-flex items-center gap-1.5 text-xs tracking-wider sm:text-sm">
+              <Calendar className="size-3.5" aria-hidden="true" />
+              DATE:
+            </span>
+            <span className="whitespace-nowrap text-xl leading-tight tabular-nums sm:text-2xl">
+              {dateStr}
+            </span>
           </div>
         </div>
       </div>
