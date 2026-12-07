@@ -41,7 +41,10 @@ export function HeroSection({ isOpened = true }: { isOpened?: boolean }) {
 
   return (
     <section id="hero" aria-labelledby="hero-title" className="overflow-hidden bg-[#f8e6da]">
-      <div ref={stageRef} className="relative mx-auto max-w-[540px] overflow-hidden bg-[#fbece2]">
+      <div
+        ref={stageRef}
+        className="relative mx-auto w-full max-w-[calc((100svh_-_4.5rem)*841/1524)] overflow-hidden bg-[#fbece2] sm:max-w-[540px]"
+      >
         <p className="sr-only">You are cordially invited to celebrate the wedding ceremony of</p>
         <h1 id="hero-title" className="sr-only">Kannadasan weds Kanmani</h1>
         <img src={ARTWORK} alt="" width={WIDTH} height={HEIGHT} fetchPriority="high" className="absolute inset-0 h-full w-full opacity-0" />
