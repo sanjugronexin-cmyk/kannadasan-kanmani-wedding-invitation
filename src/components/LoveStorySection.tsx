@@ -122,24 +122,21 @@ export function LoveStorySection() {
           </h2>
         </div>
 
-        <div className="story-header mx-auto mt-6 max-w-xl space-y-4 text-center font-serif-cardo text-base leading-relaxed text-[#625744]">
-          <span aria-hidden="true" className="inline-block rounded-full border border-[#c89643]/40 bg-[#fff8f0] px-4 py-1.5 text-lg">
-            💬 🤍 ✈️
-          </span>
-          <h3 className="font-serif-baskerville mx-auto max-w-[34ch] text-balance text-xl leading-snug font-bold text-[#921f2f] sm:text-2xl">
-            A Chatterbox Boy and a Silent Girl Are Going to Fly Together 😊
-          </h3>
-          <p>In this tiny journey of life, we never know when we’ll meet the love of our life. It happens unexpectedly, when we aren’t even ready for it. Our love story began the same way.</p>
-          <p>I first met Kanmani in 2020 at her workplace and disturbed her lunch 😃. Our first conversation began professionally, and we had no idea things would get so personal.</p>
-          <p>Later, we connected on social media. We didn’t just exchange numbers. We exchanged ourselves too. <span aria-hidden="true">📱💕</span></p>
+        <div className="mx-auto mt-6 max-w-xl space-y-4 text-center font-serif-cardo text-base leading-relaxed text-[#625744]">
+          <p>In this little journey called life, we never know when or where we will meet the love of our life. Sometimes, love finds us unexpectedly, even when we least expect it. Our story began in just the same way.</p>
+          <p>We first met in 2020 at her workplace, where he happened to interrupt her lunch 😃. What began as a professional conversation slowly blossomed into something personal, neither of us knowing that this chance encounter would mark the beginning of our beautiful story.</p>
+          <p>Later, we connected on social media. After exchanging numbers, we gradually started sharing our thoughts, stories and laughter, and eventually, our hearts. ❤️</p>
         </div>
-        <ol className="story-timeline relative mx-auto mt-10 max-w-xl space-y-6 border-l border-[#af6716]/45 pl-5 sm:pl-8">
+        <h3 className="mt-10 text-center font-serif-baskerville text-xl font-bold text-[#921f2f] sm:text-2xl">
+          Our Journey Together
+        </h3>
+        <ol className="story-timeline relative mx-auto mt-6 max-w-xl space-y-6 border-l border-[#af6716]/45 pl-5 sm:pl-8">
           {[
-            ['2020–2021', 'Our professional journey', '💼'],
-            ['2022–2024', 'Our relationship', '💕'],
-            ['2024', 'Kanmani decided to move to the UK for her master’s', '🎓'],
-            ['2024–2026', 'Our long-distance relationship', '🌍'],
-            ['14 February 2027', 'Our big day', '💍'],
+            ['2020 – 2021', 'A Professional Journey', '💼'],
+            ['2022 – 2024', 'From Friendship to Love', '💕'],
+            ['2024', 'She decided to move to the UK to pursue her master’s degree.', '🎓'],
+            ['2024 – 2026', 'Love Across the Miles – Our Long-Distance Journey', '✈️'],
+            ['14 February 2027', 'The Day Our Forever Begins! 💍', '🎉'],
           ].map(([date, milestone, emoji]) => (
             <li key={date} className="story-row relative">
               <span aria-hidden="true" className="story-node-marker absolute -left-[25px] top-6 size-2.5 rounded-full bg-[#921f2f] sm:-left-[37px]" />
@@ -149,6 +146,9 @@ export function LoveStorySection() {
             </li>
           ))}
         </ol>
+        <p className="mx-auto mt-10 max-w-xl text-center font-serif-cardo text-base leading-relaxed text-[#625744]">
+          And now, the chatterbox boy and the silent girl are ready to fly together, towards a lifetime of love, laughter and togetherness. ❤️
+        </p>
         <FlourishDivider src="/assets/canva/MAHb07z1w58.png" className="mt-10" widthClass="w-8" />
       </div>
     </section>
