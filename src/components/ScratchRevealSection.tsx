@@ -11,8 +11,8 @@ interface TimeLeft {
   hasPassed: boolean;
 }
 
-// Count down to the start of the wedding date in Madurai.
-const WEDDING_TARGET_MS = new Date("2027-02-14T00:00:00+05:30").getTime();
+// Count down to the wedding ceremony in Madurai.
+const WEDDING_TARGET_MS = new Date("2027-02-14T06:00:00+05:30").getTime();
 
 function computeTimeLeft(): TimeLeft {
   const diff = WEDDING_TARGET_MS - Date.now();

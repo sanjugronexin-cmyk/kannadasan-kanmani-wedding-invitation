@@ -25,6 +25,7 @@ interface EventPlaqueProps {
   illustrationSrc: string;
   illustrationAlt: string;
   dateStr: string;
+  time: string;
   cardClass: string;
 }
 
@@ -33,6 +34,7 @@ function EventPlaque({
   illustrationSrc,
   illustrationAlt,
   dateStr,
+  time,
   cardClass,
 }: EventPlaqueProps) {
   return (
@@ -48,7 +50,7 @@ function EventPlaque({
       </div>
 
       {/* Ornate Gold Plaque */}
-      <div className="relative -mt-2 grid aspect-[1889/832] min-h-[128px] w-full max-w-[360px] place-items-center sm:max-w-[390px]">
+      <div className="relative -mt-2 grid aspect-[1889/832] min-h-[148px] w-full max-w-[360px] place-items-center sm:max-w-[390px]">
         <img
           src={plaqueFrame}
           alt=""
@@ -82,6 +84,9 @@ function EventPlaque({
               {dateStr}
             </span>
           </div>
+          <p className="mt-1 font-serif-baskerville text-sm font-bold leading-snug text-[#7b0f0f] sm:text-base">
+            {time}
+          </p>
         </div>
       </div>
     </article>
@@ -210,6 +215,7 @@ export function CelebrationSection() {
             illustrationSrc="/assets/canva/MAHb1UVuWX8.png"
             illustrationAlt="Illustrated couple seated at reception table framed by floral arch"
             dateStr="13.02.2027"
+            time="6:00 PM onwards"
             cardClass="celebration-reception"
           />
 
@@ -218,6 +224,7 @@ export function CelebrationSection() {
             illustrationSrc="/assets/canva/MAHb1Zh9hBc.png"
             illustrationAlt="Illustrated Indian bride and groom under a rose floral mandap arch"
             dateStr="14.02.2027"
+            time="6:00 AM to 7:35 AM"
             cardClass="celebration-wedding"
           />
         </div>
